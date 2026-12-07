@@ -1,5 +1,5 @@
-import { Flex } from '@/components/flex'
 import { Comments } from '@/components/comments'
+import { Flex } from '@/components/flex'
 
 export function Home() {
   return (

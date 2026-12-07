@@ -25,9 +25,12 @@ const commentSchema = z.object({
 type CommentForm = z.infer<typeof commentSchema>
 
 export function Footer() {
-  const { register, handleSubmit, reset } = useForm<CommentForm>({
+  const { register, handleSubmit, reset, watch } = useForm<CommentForm>({
     resolver: zodResolver(commentSchema),
   })
+
+  const commentValue = watch('comment')
+  const isCommentEmpty = !commentValue || commentValue.trim().length === 0
 
   const { user } = useAuth()
   const { saveData, TIMESTAMP } = useDatabase<IComment>('comments')
@@ -50,14 +53,21 @@ export function Footer() {
     reset()
   }
 
+  function handleKeyDown(event: React.KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+      event.preventDefault()
+      handleSubmit(handleSendComment)()
+    }
+  }
+
   if (!user) return null
 
   return (
     <Container>
       <Form onSubmit={handleSubmit(handleSendComment)}>
         <Flex sx={{ maxWidth: 830, mx: 'auto' }}>
-          <Input {...register('comment')} autoFocus />
-          <SendButton type='submit'>
+          <Input {...register('comment')} autoFocus onKeyDown={handleKeyDown} />
+          <SendButton type='submit' disabled={isCommentEmpty}>
             <Send />
           </SendButton>
         </Flex>

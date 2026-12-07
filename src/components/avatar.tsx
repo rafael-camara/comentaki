@@ -29,6 +29,9 @@ function stringAvatar(name: string) {
   return {
     sx: {
       bgcolor: displayNameToColor(name),
+      width: 32,
+      height: 32,
+      fontSize: 14,
     },
     children: `${name
       .replace(/<[^>]+>/g, '')
